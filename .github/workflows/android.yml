@@ -1,3 +1,4 @@
+
 name: Build Bharat Rail APK
 
 on:
@@ -20,10 +21,12 @@ jobs:
           java-version: '21'
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
+        with:
+          accept-android-sdk-licenses: 'true'
 
       - name: Install Android SDK packages
-        run: sdkmanager "platforms;android-37.0" "build-tools;37.0.0" "platform-tools"
+        run: sdkmanager "platforms;android-37" "build-tools;37.0.0" "platform-tools"
 
       - name: Build debug APK
         run: |
